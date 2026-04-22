@@ -17,8 +17,7 @@ bin/
 # Kivy
 *.pyc
 
-# Score files (local player data)
-scores_*.json
+# Player identity
 player_name.json
 
 # Environment
