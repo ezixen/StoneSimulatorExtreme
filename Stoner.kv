@@ -1,0 +1,546 @@
+#:kivy 2.3.1
+#:import MDButton kivymd.uix.button.MDButton
+#:import MDButtonText kivymd.uix.button.MDButtonText
+#:import MDLabel kivymd.uix.label.MDLabel
+#:import MDScreen kivymd.uix.screen.MDScreen
+#:import MDList kivymd.uix.list.MDList
+#:import MDListItem kivymd.uix.list.MDListItem
+#:import MDListItemHeadlineText kivymd.uix.list.MDListItemHeadlineText
+#:import MDCheckbox kivymd.uix.selectioncontrol.MDCheckbox
+#:import MDBoxLayout kivymd.uix.boxlayout.MDBoxLayout
+#:import Image kivy.uix.image.Image
+#:import get_color_from_hex kivy.utils.get_color_from_hex
+#:import MDSlider kivymd.uix.slider.MDSlider
+#:import LabelBase kivy.core.text.LabelBase
+
+<SkipApp@MDApp>
+
+<MDButton>:
+    font_style: "Courier"
+	markup: True
+    line_color: 1, 0, 0, 1
+    md_bg_color: 0, 0, 0, 0
+    on_enter: self.md_bg_color = (1, 0, 0, 0.1)
+    on_leave: self.md_bg_color = (0, 0, 0, 0)
+	MDButtonText:
+        font_style: "Courier"
+		markup: True
+    
+<TextInput>:
+    font_style: "Courier"
+	markup: True
+
+<MDTextField>:
+    font_style: "Courier"
+	markup: True
+
+<MenuScreen>:
+    canvas.before:
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            source: 'assets/images/background.jpg'
+    FloatLayout:
+        MDLabel:
+            text: "Welcome to Stone Simulator Extreme!"
+            halign: "center"
+            pos_hint: {"center_y": 0.9}
+            font_style: "Courier"
+	        markup: True
+            role: "medium"
+            theme_text_color: "Custom"
+            text_color: get_color_from_hex("#FF0000")
+
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.8}
+            on_release: root.start_game()
+            MDButtonText:
+                text: "Start Game"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+                theme_text_color: "Custom"
+                text_color: [0, 0, 0, 1] if app.theme_cls.theme_style == "Light" else [1, 0, 0, 1]
+
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.7}
+            on_release: app.root.current = "settings"
+            MDButtonText:
+                text: "Settings"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+                theme_text_color: "Custom"
+                text_color: [0, 0, 0, 1] if app.theme_cls.theme_style == "Light" else [1, 0, 0, 1]
+
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.6}
+            on_release: app.root.current = "high_scores"
+            MDButtonText:
+                text: "High Scores"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+                theme_text_color: "Custom"
+                text_color: [0, 0, 0, 1] if app.theme_cls.theme_style == "Light" else [1, 0, 0, 1]
+
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            on_release: app.stop()
+            MDButtonText:
+                text: "Exit"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+                theme_text_color: "Custom"
+                text_color: [0, 0, 0, 1] if app.theme_cls.theme_style == "Light" else [1, 0, 0, 1]
+
+        MDLabel:
+            text: "Choose Your Stone Adventurer!"
+            pos_hint: {"center_x": 0.5, "center_y": 0.35}
+            halign: "center"
+            role: "medium"
+            font_style: "Courier"
+	        markup: True
+            theme_text_color: "Custom"
+            text_color: get_color_from_hex("#FF0000")
+
+        Image:
+            source: "assets/images/stones/stone1.jpg"
+            size_hint: (0.2, 0.2)
+            pos_hint: {"center_x": 0.1, "center_y": 0.2}
+        MDCheckbox:
+            id: stone1_checkbox
+            group: "default_stones"
+            pos_hint: {"center_x": 0.1, "center_y": 0.075}
+            size_hint: (0.1, 0.1)
+            on_active: root.select_default_stone(1)
+        MDLabel:
+            text: "Expensive"
+            pos_hint: {"center_x": 0.1, "center_y": 0.025}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        Image:
+            source: "assets/images/stones/stone2.jpg"
+            size_hint: (0.2, 0.2)
+            pos_hint: {"center_x": 0.3, "center_y": 0.2}
+        MDCheckbox:
+            id: stone2_checkbox
+            group: "default_stones"
+            pos_hint: {"center_x": 0.3, "center_y": 0.075}
+            size_hint: (0.1, 0.1)
+            on_active: root.select_default_stone(2)
+        MDLabel:
+            text: "Easy"
+            pos_hint: {"center_x": 0.3, "center_y": 0.025}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        Image:
+            source: "assets/images/stones/stone3.jpg"
+            size_hint: (0.2, 0.2)
+            pos_hint: {"center_x": 0.5, "center_y": 0.2}
+        MDCheckbox:
+            id: stone3_checkbox
+            group: "default_stones"
+            pos_hint: {"center_x": 0.5, "center_y": 0.075}
+            size_hint: (0.1, 0.1)
+            on_active: root.select_default_stone(3)
+        MDLabel:
+            text: "Medium"
+            pos_hint: {"center_x": 0.5, "center_y": 0.025}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        Image:
+            source: "assets/images/stones/stone4.jpg"
+            size_hint: (0.2, 0.2)
+            pos_hint: {"center_x": 0.7, "center_y": 0.2}
+        MDCheckbox:
+            id: stone4_checkbox
+            group: "default_stones"
+            pos_hint: {"center_x": 0.7, "center_y": 0.075}
+            size_hint: (0.1, 0.1)
+            on_active: root.select_default_stone(4)
+        MDLabel:
+            text: "Hard"
+            pos_hint: {"center_x": 0.7, "center_y": 0.025}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        Image:
+            source: "assets/images/stones/stone5.jpg"
+            size_hint: (0.2, 0.2)
+            pos_hint: {"center_x": 0.9, "center_y": 0.2}
+        MDCheckbox:
+            id: stone5_checkbox
+            group: "default_stones"
+            pos_hint: {"center_x": 0.9, "center_y": 0.075}
+            size_hint: (0.1, 0.1)
+            on_active: root.select_default_stone(5)
+        MDLabel:
+            text: "Impossible"
+            pos_hint: {"center_x": 0.9, "center_y": 0.025}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+<GameScreen>:
+    stone: stone_id
+    canvas:
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            source: root.map_image
+    Image:
+        id: stone_id
+        source: root.stone_image
+        pos_hint: {"center_x": 0.5, "center_y": 0.2}
+        size_hint: (0.3, 0.3)
+
+<ResultScreen>:
+    FloatLayout:
+        MDLabel:
+            id: score_value
+            text: f"{root.player_name}'s score': {root.score}"
+            halign: "center"
+            pos_hint: {"center_y": 0.825}
+            role: "medium"
+            font_style: "Courier"
+	        markup: True
+            
+        MDLabel:
+            id: scores_text
+            text: root.score_details
+            halign: "center"
+            pos_hint: {"center_y": 0.725}
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        MDLabel:
+            id: comments_text
+            text: root.comments
+            halign: "center"
+            pos_hint: {"center_y": 0.525}
+            role: "small"
+            font_style: "Segui3d"
+	        markup: True
+
+<SettingsScreen>:
+    music_enabled: music_checkbox.active
+    music_volume: volume_slider.value
+    player_name: name_input.text
+    FloatLayout:
+        TextInput:
+            id: name_input
+            text: "ezixen"
+            multiline: False
+            size_hint: (0.2, 0.05)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.9}
+            font_style: "Courier"
+	        markup: True
+
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.8}
+            on_release: root.change_music()
+            MDButtonText:
+                text: "Change Music"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+        
+        MDLabel:
+            text: "Music Volume"
+            pos_hint: {"center_x": 0.5, "center_y": 0.7}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        MDSlider:
+            id: volume_slider
+            min: 0
+            max: 2500
+            value: root.music_volume
+            step: 1
+            pos_hint: {"center_x": 0.5, "center_y": 0.675}
+            size_hint: (0.8, 0.2)
+            on_value: root.on_music_volume(self, self.value)
+
+        MDCheckbox:
+            id: music_checkbox
+            pos_hint: {"center_x": 0.5, "center_y": 0.6}
+            size_hint: (0.1, 0.1)
+            active: root.music_enabled
+            on_active: root.toggle_music()
+
+        MDLabel:
+            text: "Disable Music"
+            pos_hint: {"center_x": 0.35, "center_y": 0.6}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        MDCheckbox:
+            id: stone_randomization_checkbox
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            size_hint: (0.1, 0.1)
+            active: root.randomize_stone
+            on_active: root.toggle_stone_randomization(self, self.active)
+
+        MDLabel:
+            text: "Randomize Stone"
+            pos_hint: {"center_x": 0.35, "center_y": 0.5}
+            halign: "center"
+            role: "small"
+            font_style: "Courier"
+	        markup: True
+
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.1}
+            on_release: root.go_to_menu()
+            MDButtonText:
+                text: "Back to Menu"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+
+<ScoreDisplay>:
+    id: score_display_screen
+    FloatLayout:
+        id: score_display_layout
+        MDLabel:
+            id: score_label
+            text: ""
+            halign: "center"
+            pos_hint: {"center_x": 0.5, "top": 1}
+            size_hint_y: None
+            height: 50
+            font_size: 30
+        MDList:
+            id: score_list
+            pos_hint: {"center_x": 0.5, "top": 0.95}
+            size_hint: (0.8, 0.8)
+            
+        MDButton:
+            id: back_button
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "bottom": 0.05}
+            on_release: app.root.current = "high_scores"
+            MDButtonText:
+                text: "Back"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+
+<HighScoresScreen>:
+    name: "high_scores"
+    FloatLayout:
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.8}
+            on_release: app.root.current = "pond_scores"
+            MDButtonText:
+                text: "Pond Scores"
+                font_style: "Courier"
+	            markup: True
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.7}
+            on_release: app.root.current = "river_scores"
+            MDButtonText:
+                text: "River Scores"
+                font_style: "Courier"
+	            markup: True
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.6}
+            on_release: app.root.current = "ocean_scores"
+            MDButtonText:
+                text: "Ocean Scores"
+                font_style: "Courier"
+	            markup: True
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.1}
+            on_release: app.root.current = "menu"
+            MDButtonText:
+                text: "Back to Menu"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+<PondScoresScreen>:
+    FloatLayout:
+        name: "pond_scores"
+        MDList:
+            pos_hint: {"center_x": 0.5, "center_y": 0.7}
+            MDListItem:
+                on_release: root.show_high_scores("Small stone", "Pond")
+                MDListItemHeadlineText:
+                    text: "Easy - Pond Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Flat stone", "Pond")
+                MDListItemHeadlineText:
+                    text: "Normal - Pond Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Roundish stone", "Pond")
+                MDListItemHeadlineText:
+                    text: "Hard - Pond Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Edgey stone", "Pond")
+                MDListItemHeadlineText:
+                    text: "Impossible - Pond Map"
+                    font_style: "Courier"
+	                markup: True
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.1}
+            on_release: app.root.current = "high_scores"
+            MDButtonText:
+                text: "Back to Scores"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+
+<RiverScoresScreen>:
+    FloatLayout:
+        name: "river_scores"
+        MDList:
+            pos_hint: {"center_x": 0.5, "center_y": 0.7}
+            MDListItem:
+                on_release: root.show_high_scores("Small stone", "River")
+                MDListItemHeadlineText:
+                    text: "Easy - River Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Flat stone", "River")
+                MDListItemHeadlineText:
+                    text: "Normal - River Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Roundish stone", "River")
+                MDListItemHeadlineText:
+                    text: "Hard - River Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Edgey stone", "River")
+                MDListItemHeadlineText:
+                    text: "Impossible - River Map"
+                    font_style: "Courier"
+	                markup: True
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.1}
+            on_release: app.root.current = "high_scores"
+            MDButtonText:
+                text: "Back to Scores"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+<OceanScoresScreen>:
+    FloatLayout:
+        name: "ocean_scores"
+        MDList:
+            pos_hint: {"center_x": 0.5, "center_y": 0.7}
+            MDListItem:
+                on_release: root.show_high_scores("Small stone", "Ocean")
+                MDListItemHeadlineText:
+                    text: "Easy - Ocean Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Flat stone", "Ocean")
+                MDListItemHeadlineText:
+                    text: "Normal - Ocean Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Roundish stone", "Ocean")
+                MDListItemHeadlineText:
+                    text: "Hard - Ocean Map"
+                    font_style: "Courier"
+	                markup: True
+            MDListItem:
+                on_release: root.show_high_scores("Edgey stone", "Ocean")
+                MDListItemHeadlineText:
+                    text: "Impossible - Ocean Map"
+                    font_style: "Courier"
+	                markup: True
+        MDButton:
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "center_y": 0.1}
+            on_release: app.root.current = "high_scores"
+            MDButtonText:
+                text: "Back to Scores"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
+<ScoreDisplay>:
+    id: score_display_screen
+    FloatLayout:
+        id: score_display_layout
+        MDLabel:
+            id: score_label
+            text: ""
+            halign: "center"
+            pos_hint: {"center_x": 0.5, "top": 1}
+            size_hint_y: None
+            height: 50
+            font_size: 30
+        MDList:
+            id: score_list
+            pos_hint: {"center_x": 0.5, "top": 0.95}
+            size_hint: (0.8, 0.8)
+            
+        MDButton:
+            id: back_button
+            style: "outlined"
+            radius: self.height / 2
+            pos_hint: {"center_x": 0.5, "bottom": 0.05}
+            on_release: app.root.current = "high_scores"
+            MDButtonText:
+                text: "Back"
+                role: "small"
+                font_style: "Courier"
+	            markup: True
